@@ -1,0 +1,7 @@
+name = "spartaneo-site"
+pages_build_output_dir = "../../../staging"
+compatibility_date = "2026-11-19"
+
+[[env.preview.r2_buckets]]
+binding = "HATCHET_ROOMS"
+bucket_name = "spartaneo-migration-staging"

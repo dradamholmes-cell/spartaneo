@@ -9,6 +9,7 @@ for path,(status,loc,ct) in probes.items():
         target=(u.path+('?'+u.query if u.query else '')+('#'+u.fragment if u.fragment else '')) if u.netloc=='spartaneo.com' else loc
         redirects[path]=[int(status),target]
 redirects.update({
+ '/trippy/':[308,'/trippy'],'/rap-room/':[308,'/rap-room'],
  '/trippy':[307,'/#shirts'],'/rap-room':[307,'/boombox.html'],'/leolabs':[308,'/leolabs-v8.html'],
  '/buy-now':[307,'/'],'/support-izzy':[307,'/'],
  '/go/mostly-empty/lulu':[302,'https://www.lulu.com/shop/adam-holmes/mostly-empty-somewhat-divine/paperback/product-je88j99.html'],
@@ -19,7 +20,7 @@ redirects.update({
  '/lab/ogb-news-red-sea':[308,'/news/red-sea'],
  '/book-manager/':[308,'/book-manager'],'/game/':[308,'/game'],'/comics/':[308,'/comics'],
 })
-pages=sorted([p for p,(s,l,c) in probes.items() if s=='200']+['/','/book-manager'])
+pages=sorted([p for p,(s,l,c) in probes.items() if s=='200' and p != '/environment/bigfoot-mannequin.webp']+['/','/book-manager'])
 # shirt mapping with Christmas bug preserved
 products=json.load(open(ROOT/'backup/live-site/api/trippy/products.json'))['data']
 christmas={p['id'] for p in sorted(products,key=lambda x:x['id'],reverse=True)[:5]}
@@ -91,7 +92,7 @@ export default {{async fetch(req,env){{
   if(/^\\/shop\\/product\\/[^/]+$/.test(path)) return asset(env,url,"/_shells/shop-product.html",req,"text/html; charset=utf-8");
   if(/^\\/trippy\\/order\\/[^/]+$/.test(path)) return asset(env,url,"/_shells/trippy-order.html",req,"text/html; charset=utf-8");
   if(/^\\/stores\\/[^/]+$/.test(path)) return asset(env,url,"/_shells/stores.html",req,"text/html; charset=utf-8");
-  if(/^\\/lab\\/[^/]+$/.test(path)&&!PAGES.has(path)) return asset(env,url,"/_shells/lab.html",req,"text/html; charset=utf-8");
+  if(/^\\/lab\\/[^/]+$/.test(path)&&!PAGES.has(path)&&!ASSETS.has(path)) return asset(env,url,"/_shells/lab.html",req,"text/html; charset=utf-8");
   if(PAGES.has(path)){{
     const idx=path==="/" ? "/index.html" : (path.endsWith("/")?path+"index.html":path+"/index.html");
     return asset(env,url,idx,req,"text/html; charset=utf-8");
