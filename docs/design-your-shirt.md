@@ -63,13 +63,17 @@ Open questions to confirm once the token exists:
 
 ## Mannequin asset note
 
-`/environment/bigfoot-mannequin.webp` exists on the live site but was **not**
-in the repo `public/` folder or the 2026-12-11 migration backup
-(`backup/live-site/environment/` held only `ogb-arcade-room.webp`), and
-cross-origin loading of the live asset failed during preview testing. The
-migration must capture this file at the same path, or `/design` (and the
-existing fitting room) will fall back / break. This page degrades to a drawn
-Bigfoot; the existing fitting room does not.
+`/environment/bigfoot-mannequin.webp` is Leo's real Bigfoot mannequin
+(1024×1536 WebP, 375,234 bytes, md5 4ef6f9e0e14c9ac9f6ae06c4921d954a),
+recovered from the live site 2026-12-11. It must live at
+`public/environment/bigfoot-mannequin.webp` in this repo and be served
+same-origin; cross-origin loading from spartaneo.com fails, and the drawn
+fallback is only for genuine load failure — never ship it as the mannequin.
+Preview verified with the real asset:
+https://5cfd5ae6.spartaneo-design-preview3.pages.dev/design/?demo=1
+Note: the GitHub connector snapshot push is UTF-8-only and corrupts binary
+files, so the WebP itself must be committed via git or the GitHub web upload,
+not the connector.
 
 ## Hosting
 
