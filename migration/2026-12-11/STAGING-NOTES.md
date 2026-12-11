@@ -19,3 +19,11 @@ The live shirt catalog API exactly matches the captured 87 shirts at $14.68. The
 Outstanding validation limits: the handoff's full 961-line URL inventory, redirect-probes JSON, full DNS rollback snapshot, and authenticated content were not included in the GitHub preparation package or local chunks. Existing API snapshots do not implement checkout/shipping, suggestions, admin, database writes or live catalog freshness. `/tools*`, `/studio*`, `/plato*` remain unavailable on staging as documented in the handoff. Production approval is not requested until these gaps are resolved or explicitly accepted.
 
 The final `_worker.js` and `_hatchet-coop.js` are the deployment sources. `hatchet/`, `hatchet-page.html`, and `hatchet-config.json` preserve the additional migrated assets; copy those to `staging/_hatchet/`, `staging/hatchet/index.html`, and `staging/_hatchet-config.json` when reconstructing the bundle. The original generator predates this integration and must not overwrite the final Worker.
+
+## Deployment and verification result
+
+Cloudflare deployment succeeded at `https://a0dc4b5d.spartaneo-site.pages.dev`, alias `https://migration-staging-2026-12-11.spartaneo-site.pages.dev`. All 842 deployed asset/route checks passed; all 254 available live-vs-staging status and redirect comparisons matched. 187 of those response bodies were byte-identical; HTML differences are not asserted to have full content parity. Game room integration checks passed against the deployed preview. Browser verification confirmed the 87-shirt catalog, search, filters, real mannequin, and Skyline game startup.
+
+Cloudflare project inspection confirmed production branch `main`, no custom domains, preview-only `HATCHET_ROOMS` binding, and the existing production deployment still dated June 18, 2026. No production switch occurred.
+
+Re-run deployment checks using `STAGING_DIR=/absolute/path/to/staging STAGING_URL=https://a0dc4b5d.spartaneo-site.pages.dev node staging-tools/check-staging.mjs` and `STAGING_URL=https://a0dc4b5d.spartaneo-site.pages.dev node staging-tools/check-hatchet-migration.mjs`. The latter creates isolated test rooms in the preview bucket. The full user-facing report and original screenshots are saved with the Codex chat's outputs. Production remains gated on the unresolved items above.
